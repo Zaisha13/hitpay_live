@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Payment Result</title></head><body style="font-family:Arial;padding:22px;background:#f7f9fb">
+  <div style="max-width:700px;margin:auto;background:#fff;padding:18px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.06)">
+    <h2>Payment redirected</h2>
+    <p id="info">Reading redirect data…</p>
+    <button id="checkBtn">Check status from server</button>
+    <pre id="statusPre" style="background:#f1f4f8;margin-top:12px;padding:12px;border-radius:8px;white-space:pre-wrap;">—</pre>
+  </div>
+
+<script>
+function qs(k){const p=new URLSearchParams(window.location.search);return p.get(k);}
+const rid = qs('request_id') || qs('id') || null;
+const st = qs('status') || null;
+document.getElementById('info').innerText = `request_id: ${rid || 'none'} — redirect status: ${st || 'unknown'}`;
+
+document.getElementById('checkBtn').addEventListener('click', async ()=>{
+  if (!rid) { alert('No request_id in URL'); return; }
+  const r = await fetch(`status_check.php?request_id=${encodeURIComponent(rid)}`);
+  const d = await r.json();
+  document.getElementById('statusPre').innerText = JSON.stringify(d, null, 2);
+});
+</script>
+</body></html>
+

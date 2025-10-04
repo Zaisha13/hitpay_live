@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pay with GCash (HitPay Live)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Pay with GCash</h1>
+    <p class="muted">Enter the amount to charge (PHP). Live mode — real money.</p>
+
+    <input id="amountInput" type="number" min="1" step="1" placeholder="Enter amount (₱)" />
+
+    <button id="payButton">Pay with GCash</button>
+
+    <div id="message" role="status" aria-live="polite"></div>
+  </main>
+
+  <script src="payment.js"></script>
+</body>
+</html>
